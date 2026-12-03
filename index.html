@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zoom 會議室檢查表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 官方、清楚、像服事夥伴手上的一張檢查卡，不說教
+   IDEA: 飛行前檢查單：三個階段，一項一項打勾，看得到還剩幾項
+   PICTURE: 檢查單本身；每項左邊是勾選框，右邊是「要設成什麼」
+   COLOUR and TYPE: The Hope 深藍 #1D292E、Hope Yellow #FFCC32、奶油底；Noto Sans TC 900 大標
+   LAYOUT: 深色頁首 → 桌機左側階段導覽＋右側清單、手機單欄 → 深色頁尾 */
+:root{color-scheme:light dark;
+--deep:#1D292E;--mid:#3C5464;--sand:#C8956A;--cream:#EDE0D4;--yellow:#FFCC32;
+--bg:light-dark(#F6F0EA,#141D21);--card:light-dark(#FFFFFF,#1D292E);--ink:light-dark(#1D292E,#F1E9E1);
+--ink2:light-dark(#3C5464,#B9C6CE);--line:light-dark(rgba(29,41,46,.12),rgba(255,255,255,.12));
+--tag:light-dark(#EDE0D4,#2A3A42);--done:light-dark(rgba(29,41,46,.45),rgba(241,233,225,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--deep);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.brand{font:800 13px/1 Montserrat,sans-serif;letter-spacing:.08em;color:var(--yellow);margin:0 0 14px}
+h1{font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.lead{margin:0;color:var(--cream);max-width:36em}
+.total{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 20px;min-width:200px}
+.total b{display:block;font:800 clamp(28px,4vw,40px)/1 Montserrat,sans-serif;color:var(--yellow)}
+.total span{font-size:14px;color:var(--cream)}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s ease-out}
+main .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
+nav{position:sticky;top:24px;display:grid;gap:8px}
+nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;min-height:44px;border:1px solid transparent}
+nav a:hover{border-color:var(--line)}
+nav a:focus-visible,button:focus-visible,input:focus-visible+.box{outline:3px solid var(--yellow);outline-offset:2px}
+nav .n{font:800 14px/1 Montserrat,sans-serif;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tag);flex:none}
+nav a.full .n{background:var(--yellow);color:var(--deep)}
+nav small{display:block;font-size:13px;color:var(--ink2)}
+.reset{margin-top:8px;min-height:44px;padding:10px 16px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px 'Noto Sans TC',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:center}
+section{margin-bottom:48px;scroll-margin-top:24px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+.sh svg{flex:none;width:28px;height:28px;color:var(--sand);margin-top:4px}
+h2{font-weight:900;font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0}
+.who{margin:4px 0 0;color:var(--ink2)}
+.note{background:var(--tag);border-radius:10px;padding:12px 16px;margin:16px 0;font-size:15px;display:flex;gap:10px}
+.note svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--sand)}
+h3{font-size:15px;font-weight:700;color:var(--ink2);margin:24px 0 8px;display:flex;align-items:center;gap:8px}
+h3 code{font:inherit;background:var(--tag);padding:2px 8px;border-radius:4px}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(29,41,46,.08)}
+li+li{border-top:1px solid var(--line)}
+label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 18px;cursor:pointer;min-height:56px}
+input{position:absolute;opacity:0;pointer-events:none}
+.box{width:24px;height:24px;border-radius:6px;border:2px solid var(--ink2);display:grid;place-items:center;margin-top:2px;transition:background .15s,border-color .15s}
+.box svg{width:16px;height:16px;opacity:0;color:var(--deep)}
+input:checked+.box{background:var(--yellow);border-color:var(--yellow)}
+input:checked+.box svg{opacity:1}
+.t{font-weight:500}
+.why{display:block;font-size:14px;color:var(--ink2);font-weight:400;margin-top:2px}
+input:checked~.t{color:var(--done)}
+.v{font-size:14px;font-weight:700;padding:4px 10px;border-radius:4px;white-space:nowrap;align-self:start;margin-top:1px}
+.on{background:var(--yellow);color:var(--deep)}
+.off{background:var(--tag);color:var(--ink)}
+.val{background:transparent;border:1.5px solid var(--sand);color:var(--ink)}
+footer{background:var(--deep);color:var(--cream);font-size:14px}
+footer p{margin:0 0 6px}
+footer b{font:800 13px Montserrat,sans-serif;letter-spacing:.08em;color:var(--yellow)}
+@media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+nav{position:sticky;top:0;z-index:2;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:4px;background:var(--bg);padding:8px 0;margin:-8px 0 0}
+nav a{gap:8px;padding:8px;min-width:0}
+nav a>span:last-child{font-size:14px;line-height:1.3}
+.reset{margin:0;padding:8px 10px;border:0;font-size:14px}
+.reset .lbl{display:none}
+header .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+.total{display:flex;align-items:center;gap:12px;padding:10px 14px;min-width:0}
+.total b{font-size:24px;flex:none}.total span{flex:none}.total .bar{flex:1;margin:0}
+section{scroll-margin-top:72px}}
+@media(max-width:520px){label{grid-template-columns:24px minmax(0,1fr);padding:14px}
+nav a{flex-direction:column;align-items:flex-start;gap:4px}nav .n{width:24px;height:24px;font-size:12px}
+.v{grid-column:2;justify-self:start;margin-top:4px}
+nav small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M9 16l2 2 4-4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<header class="band"><div class="wrap">
+<div>
+<p class="brand">THE HOPE ONLINE</p>
+<h1>Zoom 會議室檢查表</h1>
+<p class="lead">不論誰開會議室，設定都一樣。照順序一項一項打勾：帳號設一次、每個會議檢查一次、開課當天再跑一次。</p>
+</div>
+<div class="total" aria-live="polite"><b id="tn">0 / 0</b><span>項已完成</span><div class="bar"><i id="tb"></i></div></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<nav id="nav" aria-label="三個階段"></nav>
+<div id="list"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p><b>YOU BELONG HERE</b></p>
+<p>設定名稱照 2026 年 12 月 Zoom 網頁後台（繁體中文）。Zoom 改版時，名稱以後台實際顯示為準，後台右上角可以直接搜尋。</p>
+<p>打勾紀錄只存在你這台裝置的瀏覽器裡，換裝置或按「全部重設」就會清空。</p>
+</div></footer>
+
+<script>
+{
+const ON='on',OFF='off',VAL='val';
+const stages=[
+{id:'account',icon:'i-settings',title:'帳號設定',short:'每個帳號一次',who:'開會用的 Zoom 帳號都要設一次。路徑：登入 zoom.us → 左側「設定」→ 上方分頁。',
+ note:'錄影提示與免責聲明刻意不開：學員已經不能錄影，也不能請求錄影，就不需要用提示打斷大家。',
+ groups:[
+ {tab:'會議',items:[
+  ['啟用等候室','所有人都要等主持人放行，AI 筆記機器人也進不來',ON,'開'],
+  ['會議密碼','有等候室就不需要密碼',OFF,'關'],
+  ['允許與會者在主持人進入會議前加入','',OFF,'關'],
+  ['當與會者加入會議時，讓所有與會者靜音','',ON,'開'],
+  ['會議聊天','可以公開留言',ON,'開'],
+  ['會議聊天 - 私密訊息','可以 1 對 1 私訊',ON,'開'],
+  ['允許使用者在會議前後存取會議聊天內容','會議前後都留著的群組聊天室',ON,'開'],
+  ['允許使用者從會議複製或儲存聊天','',ON,'勾選'],
+  ['會議聊天 - 自動儲存','結束時自動存一份在主持人電腦',ON,'開'],
+  ['畫面分享 → 多少與會者可以同時分享？','選「多位同時分享」時，下一項會被鎖住',VAL,'一次一位'],
+  ['畫面分享 → 誰可以分享？','學員要分享，開課當天臨時開放',VAL,'僅限主持人'],
+  ['允許儲存包含註記的分享畫面','',OFF,'不勾'],
+  ['允許儲存白板內容','',OFF,'不勾'],
+  ['允許已移除的與會者重新加入','請出去的人回不來',OFF,'關'],
+  ['允許與會者使用我的筆記轉錄會議內容','',OFF,'關'],
+  ['隱藏會議中的錄製免責聲明','刻意隱藏，不跳出聲明',ON,'開']]},
+ {tab:'錄製',items:[
+  ['錄製至電腦檔案 → 誰可以要求主持人錄製權限？','學員連「請求錄影」都按不了',OFF,'兩項都不勾'],
+  ['與會者可要求主持人開始雲端錄製','',OFF,'關'],
+  ['錄製功能的相關通知 → 播放錄音提示','刻意不播，避免干擾',VAL,'沒有人']]},
+ {tab:'Zoom AI',items:[
+  ['AI會議摘要','',OFF,'關'],
+  ['允許使用者在會議中向AI提問','',OFF,'關'],
+  ['與會者可以要求主持人啟動會議中的AI功能','',OFF,'關'],
+  ['當我主持會議時，提醒我開啟Zoom AI','免得開會時誤按',OFF,'關'],
+  ['用我的筆記轉錄會議','',OFF,'關']]}]},
+{id:'meeting',icon:'i-cal',title:'每個會議',short:'新開或編輯時',who:'這幾項存在每個會議裡，改帳號設定不會跟著變。新開會議時勾好；既有會議按「編輯」改，不用重開，連結和會議 ID 都不變。',
+ note:'小組或團隊聚集如果是組長自己開始、主持人不一定在，「允許與會者隨時加入」可以保留，其他照做。',
+ groups:[{tab:'zoom.us → 會議 → 點會議 → 編輯',items:[
+  ['安全性 → 等候室','',ON,'勾選'],
+  ['安全性 → 密碼','可以不勾',VAL,'視需要'],
+  ['選項 → 允許與會者隨時加入','主持人到之前大家不能先進',OFF,'不勾'],
+  ['選項 → 加入時將與會者靜音','',ON,'勾選'],
+  ['按「儲存」後，回會議頁確認「安全性」有寫等候室','',VAL,'確認']]}]},
+{id:'live',icon:'i-users',title:'開課當天',short:'主持人與聯席主持人',who:'設定只擋得住在 Zoom 裡按錄影。電腦螢幕錄影、手機翻拍，Zoom 偵測不到，要靠這幾步。',
+ note:'不要為了讓學員分享螢幕或幫忙，把他設成聯席主持人。聯席主持人的權限幾乎跟主持人一樣。',
+ groups:[{tab:'開場前',items:[
+  ['指定一位聯席主持人專門看等候室和參與者名單','',VAL,'服事夥伴'],
+  ['等候室逐一放行，名字像 AI 筆記工具的不放行','read.ai、Otter、Fireflies、Fathom、Notetaker、meeting notes',VAL,'不放行']]},
+ {tab:'開場',items:[
+  ['宣告：這堂課不開放錄影錄音，也請不要用 AI 筆記工具','同一段話貼在聊天室',VAL,'口頭＋聊天室']]},
+ {tab:'進行中',items:[
+  ['看到左上角紅點「錄製中」或名單上的錄影圖示，馬上處理','',VAL,'隨時'],
+  ['不在參與者名單上對學員按「允許錄製」','除非事先講好',OFF,'不按'],
+  ['學員要分享螢幕：先舉手，主持人把「誰可以分享」臨時改成所有與會者','分享完馬上改回僅限主持人',VAL,'經過同意'],
+  ['個人見證、代禱、生命分享改到分組討論室','',VAL,'視需要']]}]}
+];
+const KEY='thehope-zoom-checklist-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+document.getElementById('list').innerHTML=stages.map((s,si)=>`<section id="${s.id}"><div class="sh"><svg><use href="#${s.icon}"/></svg><div><h2>${si+1}. ${esc(s.title)}</h2><p class="who">${esc(s.who)}</p></div></div>
+<div class="note"><svg><use href="#i-info"/></svg><span>${esc(s.note)}</span></div>
+${s.groups.map(g=>`<h3>${s.id==='account'?'分頁 ':''}<code>${esc(g.tab)}</code></h3><ul>${g.items.map(([t,why,k,v])=>{const id=`c${n++}`;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-s="${s.id}" ${saved[id]?'checked':''}><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">${esc(t)}${why?`<span class="why">${esc(why)}</span>`:''}</span><span class="v ${k}">${esc(v)}</span></label></li>`}).join('')}</ul>`).join('')}</section>`).join('');
+const nav=document.getElementById('nav');
+const boxes=[...document.querySelectorAll('#list input')];
+function render(){
+ const done=boxes.filter(b=>b.checked).length;
+ document.getElementById('tn').textContent=`${done} / ${boxes.length}`;
+ document.getElementById('tb').style.width=`${boxes.length?done/boxes.length*100:0}%`;
+ nav.innerHTML=stages.map((s,i)=>{const bs=boxes.filter(b=>b.dataset.s===s.id),d=bs.filter(b=>b.checked).length;
+  return `<a href="#${s.id}" class="${d===bs.length?'full':''}"><span class="n">${i+1}</span><span>${esc(s.title)}<small>${d} / ${bs.length}・${esc(s.short)}</small></span></a>`}).join('')+
+  `<button class="reset" id="rs" type="button" aria-label="全部重設"><svg width="18" height="18"><use href="#i-rotate"/></svg><span class="lbl">全部重設</span></button>`;
+ document.getElementById('rs').onclick=()=>{boxes.forEach(b=>b.checked=false);save();render()};
+}
+function save(){const o={};boxes.forEach(b=>{if(b.checked)o[b.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+boxes.forEach(b=>b.addEventListener('change',()=>{save();render()}));
+render();
+}
+</script>
+</body>
+</html>
