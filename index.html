@@ -143,6 +143,8 @@ const stages=[
  {tab:'錄製',items:[
   ['錄製至電腦檔案 → 誰可以要求主持人錄製權限？','學員連「請求錄影」都按不了',OFF,'兩項都不勾'],
   ['與會者可要求主持人開始雲端錄製','',OFF,'關'],
+  ['雲端錄製進階設定 → 共用時的錄製縮圖','分享畫面時，錄影才會有講者的小畫面。上面的「錄製帶有分享畫面的目前演講者」也要勾，錄的時候鏡頭要開',ON,'勾選','rec-thumb'],
+  ['雲端錄製進階設定 → 建立音訊轉錄文字','雲端錄影錄完後，自動產生逐字稿',ON,'勾選','rec-transcript'],
   ['錄製功能的相關通知 → 播放錄音提示','刻意不播，避免干擾',VAL,'沒有人']]},
  {tab:'Zoom AI',items:[
   ['AI會議摘要','',OFF,'關'],
@@ -171,13 +173,14 @@ const stages=[
   ['學員要分享螢幕：先舉手，主持人把「誰可以分享」臨時改成所有與會者','分享完馬上改回僅限主持人',VAL,'經過同意'],
   ['個人見證、代禱、生命分享改到分組討論室','',VAL,'視需要']]}]}
 ];
+// 打勾紀錄照順序編號（c0、c1…）。中途插入新項目時，第 5 格要給獨立編號，舊的勾才不會錯位。
 const KEY='thehope-zoom-checklist-v1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let n=0;
 document.getElementById('list').innerHTML=stages.map((s,si)=>`<section id="${s.id}"><div class="sh"><svg><use href="#${s.icon}"/></svg><div><h2>${si+1}. ${esc(s.title)}</h2><p class="who">${esc(s.who)}</p></div></div>
 <div class="note"><svg><use href="#i-info"/></svg><span>${esc(s.note)}</span></div>
-${s.groups.map(g=>`<h3>${s.id==='account'?'分頁 ':''}<code>${esc(g.tab)}</code></h3><ul>${g.items.map(([t,why,k,v])=>{const id=`c${n++}`;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-s="${s.id}" ${saved[id]?'checked':''}><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">${esc(t)}${why?`<span class="why">${esc(why)}</span>`:''}</span><span class="v ${k}">${esc(v)}</span></label></li>`}).join('')}</ul>`).join('')}</section>`).join('');
+${s.groups.map(g=>`<h3>${s.id==='account'?'分頁 ':''}<code>${esc(g.tab)}</code></h3><ul>${g.items.map(([t,why,k,v,key])=>{const id=key||`c${n++}`;return `<li><label for="${id}"><input type="checkbox" id="${id}" data-s="${s.id}" ${saved[id]?'checked':''}><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">${esc(t)}${why?`<span class="why">${esc(why)}</span>`:''}</span><span class="v ${k}">${esc(v)}</span></label></li>`}).join('')}</ul>`).join('')}</section>`).join('');
 const nav=document.getElementById('nav');
 const boxes=[...document.querySelectorAll('#list input')];
 function render(){
